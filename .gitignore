@@ -1,0 +1,47 @@
+# Папки сборки
+out/
+build/
+cmake-build-*/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# Visual Studio и другие IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+CMakeUserPresets.json
+
+# Файлы, которые создаёт CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+Testing/
+_deps/
+compile_commands.json
+
+# Результаты компиляции
+*.obj
+*.o
+*.pch
+*.pdb
+*.idb
+*.ilk
+*.exp
+*.lib
+*.a
+*.dll
+*.so
+*.exe
+
+# Логи и системные файлы Windows
+*.log
+*.tmp
+Thumbs.db
+desktop.ini
