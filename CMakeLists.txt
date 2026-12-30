@@ -15,7 +15,9 @@ set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
 enable_testing()
-add_executable(MathTests tests/smoke_test.cpp)
+add_executable(MathTests
+    tests/smoke_test.cpp
+    tests/vector2_test.cpp)
 target_link_libraries(MathTests PRIVATE Math GTest::gtest_main)
 
 include(GoogleTest)
