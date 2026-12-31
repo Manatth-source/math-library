@@ -2,17 +2,11 @@
 
 #include <cmath>
 #include <stdexcept>
+#include <Math/Utils.hpp>
 
 
 namespace math
 {
-	inline float safe_division(float a, float b)
-	{
-		if (b == 0.0f)
-			throw std::invalid_argument("Division by zero");
-
-		return a / b;
-	}
 
 	struct Vector2f
 	{
