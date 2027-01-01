@@ -45,15 +45,12 @@ namespace math
 
 		Vector2f normalized() const
 		{
-			float l = length();
-			return { safe_division(x, l), safe_division(y, l) };
+			return *this / length();
 		}
 
 		void normalize()
 		{
-			float l = length();
-			x = safe_division(x, l);
-			y = safe_division(y, l);
+			*this = normalized();
 		}
 	};
 

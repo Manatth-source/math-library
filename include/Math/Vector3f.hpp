@@ -53,16 +53,12 @@ namespace math
 
 		Vector3f normalized() const
 		{
-			float l = length();
-			return { safe_division(x, l), safe_division(y, l), safe_division(z, l) };
+			return *this / length();
 		}
 
 		void normalize()
 		{
-			float l = length();
-			x = safe_division(x, l);
-			y = safe_division(y, l);
-			z = safe_division(z, l);
+			*this = normalized();
 		}
 	};
 
