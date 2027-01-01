@@ -18,7 +18,8 @@ enable_testing()
 add_executable(MathTests
     tests/smoke_test.cpp
     tests/vector2_test.cpp
-    tests/vector3_test.cpp)
+    tests/vector3_test.cpp
+    tests/vector4_test.cpp)
 target_link_libraries(MathTests PRIVATE Math GTest::gtest_main)
 
 include(GoogleTest)
