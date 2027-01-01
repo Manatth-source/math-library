@@ -22,14 +22,38 @@ namespace math
 			return { x - other.x, y - other.y, z - other.z };
 		}
 
-		Vector3f operator*(float s) const
+		Vector3f operator*(const float s) const
 		{
 			return { x * s, y * s, z * s };
 		}
 
-		Vector3f operator/(float s) const
+		Vector3f operator/(const float s) const
 		{
 			return { safe_division(x, s), safe_division(y, s), safe_division(z, s) };
+		}
+
+		Vector3f& operator+=(const Vector3f& other)
+		{
+			*this = *this + other;
+			return *this;
+		}
+
+		Vector3f& operator-=(const Vector3f& other)
+		{
+			*this = *this - other;
+			return *this;
+		}
+
+		Vector3f& operator*=(const float s)
+		{
+			*this = *this * s;
+			return *this;
+		}
+
+		Vector3f& operator/=(const float s)
+		{
+			*this = *this / s;
+			return *this;
 		}
 
 		Vector3f cross(const Vector3f& other) const
@@ -56,9 +80,9 @@ namespace math
 			return *this / length();
 		}
 
-		void normalize()
+		Vector3f& normalize()
 		{
-			*this = normalized();
+			return *this /= length();
 		}
 	};
 

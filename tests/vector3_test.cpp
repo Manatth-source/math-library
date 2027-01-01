@@ -5,6 +5,63 @@
 
 using math::Vector3f;
 
+TEST(Vector3Test, AdditionAssignment)
+{
+	Vector3f v{ 1.0f, 2.0f, 3.0f };
+	v += Vector3f{ 4.0f, 5.0f, 6.0f };
+
+	EXPECT_FLOAT_EQ(v.x, 5.0f);
+	EXPECT_FLOAT_EQ(v.y, 7.0f);
+	EXPECT_FLOAT_EQ(v.z, 9.0f);
+}
+
+TEST(Vector3Test, SubtractionAssignment)
+{
+	Vector3f v{ 4.0f, 5.0f, 6.0f };
+	v -= Vector3f{ 1.0f, 2.0f, 3.0f };
+
+	EXPECT_FLOAT_EQ(v.x, 3.0f);
+	EXPECT_FLOAT_EQ(v.y, 3.0f);
+	EXPECT_FLOAT_EQ(v.z, 3.0f);
+}
+
+TEST(Vector3Test, ScalarMultiplicationAssignment)
+{
+	Vector3f v{ 1.0f, 2.0f, 3.0f };
+	v *= 2.0f;
+
+	EXPECT_FLOAT_EQ(v.x, 2.0f);
+	EXPECT_FLOAT_EQ(v.y, 4.0f);
+	EXPECT_FLOAT_EQ(v.z, 6.0f);
+}
+
+TEST(Vector3Test, ScalarDivisionAssignment)
+{
+	Vector3f v{ 4.0f, 5.0f, 6.0f };
+	v /= 2.0f;
+
+	EXPECT_FLOAT_EQ(v.x, 2.0f);
+	EXPECT_FLOAT_EQ(v.y, 2.5f);
+	EXPECT_FLOAT_EQ(v.z, 3.0f);
+}
+
+TEST(Vector3Test, DivisionAssignmentByZeroThrows)
+{
+	Vector3f v{ 1.0f, 2.0f, 3.0f };
+
+	EXPECT_THROW(v /= 0.0f, std::invalid_argument);
+}
+
+TEST(Vector3Test, CompoundAssignmentsReturnThisReference)
+{
+	Vector3f v{ 1.0f, 2.0f, 3.0f };
+
+	EXPECT_EQ(&(v += Vector3f{ 1.0f, 1.0f, 1.0f }), &v);
+	EXPECT_EQ(&(v -= Vector3f{ 1.0f, 1.0f, 1.0f }), &v);
+	EXPECT_EQ(&(v *= 2.0f), &v);
+	EXPECT_EQ(&(v /= 2.0f), &v);
+}
+
 TEST(Vector3Test, DefaultIsZero)
 {
 	const Vector3f v{};

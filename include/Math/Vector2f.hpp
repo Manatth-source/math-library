@@ -32,6 +32,30 @@ namespace math
 			return { safe_division(x, s), safe_division(y, s) };
 		}
 
+		Vector2f& operator+=(const Vector2f& other)
+		{
+			*this = *this + other;
+			return *this;
+		}
+
+		Vector2f& operator-=(const Vector2f& other)
+		{
+			*this = *this - other;
+			return *this;
+		}
+
+		Vector2f& operator*=(const float s)
+		{
+			*this = *this * s;
+			return *this;
+		}
+
+		Vector2f& operator/=(const float s)
+		{
+			*this = *this / s;
+			return *this;
+		}
+
 		float dot(const Vector2f& other) const
 		{
 			return x * other.x + y * other.y;
@@ -47,9 +71,9 @@ namespace math
 			return *this / length();
 		}
 
-		void normalize()
+		Vector2f& normalize()
 		{
-			*this = normalized();
+			return *this /= length();
 		}
 	};
 

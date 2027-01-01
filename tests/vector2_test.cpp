@@ -5,6 +5,59 @@
 
 using math::Vector2f;
 
+TEST(Vector2Test, AdditionAssignment)
+{
+    Vector2f v{ 1.0f, 2.0f };
+    v += Vector2f{ 3.0f, 4.0f };
+
+    EXPECT_FLOAT_EQ(v.x, 4.0f);
+    EXPECT_FLOAT_EQ(v.y, 6.0f);
+}
+
+TEST(Vector2Test, SubtractionAssignment)
+{
+    Vector2f v{ 3.0f, 4.0f };
+    v -= Vector2f{ 1.0f, 2.0f };
+
+    EXPECT_FLOAT_EQ(v.x, 2.0f);
+    EXPECT_FLOAT_EQ(v.y, 2.0f);
+}
+
+TEST(Vector2Test, ScalarMultiplicationAssignment)
+{
+    Vector2f v{ 1.0f, 2.0f };
+    v *= 2.0f;
+
+    EXPECT_FLOAT_EQ(v.x, 2.0f);
+    EXPECT_FLOAT_EQ(v.y, 4.0f);
+}
+
+TEST(Vector2Test, ScalarDivisionAssignment)
+{
+    Vector2f v{ 4.0f, 5.0f };
+    v /= 2.0f;
+
+    EXPECT_FLOAT_EQ(v.x, 2.0f);
+    EXPECT_FLOAT_EQ(v.y, 2.5f);
+}
+
+TEST(Vector2Test, DivisionAssignmentByZeroThrows)
+{
+    Vector2f v{ 1.0f, 2.0f };
+
+    EXPECT_THROW(v /= 0.0f, std::invalid_argument);
+}
+
+TEST(Vector2Test, CompoundAssignmentsReturnThisReference)
+{
+    Vector2f v{ 1.0f, 2.0f };
+
+    EXPECT_EQ(&(v += Vector2f{ 1.0f, 1.0f }), &v);
+    EXPECT_EQ(&(v -= Vector2f{ 1.0f, 1.0f }), &v);
+    EXPECT_EQ(&(v *= 2.0f), &v);
+    EXPECT_EQ(&(v /= 2.0f), &v);
+}
+
 TEST(Vector2Test, DefaultIsZero)
 {
     const Vector2f v{};
